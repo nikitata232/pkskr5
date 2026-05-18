@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+
+# SQLite database
+*.db
+*.db-shm
+*.db-wal
+
+# User-specific files
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# NuGet
+*.nupkg
+.nuget/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

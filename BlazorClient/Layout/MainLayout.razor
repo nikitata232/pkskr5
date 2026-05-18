@@ -1,0 +1,41 @@
+@inherits LayoutComponentBase
+@inject BlazorClient.Services.ThemeService Theme
+@implements IDisposable
+
+<div class="page @Theme.ThemeClass">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <div class="top-row px-4 d-flex justify-content-between align-items-center">
+            <span class="app-title">Интернет-магазин</span>
+            <button class="btn btn-sm theme-toggle" @onclick="Theme.Toggle">
+                @if (Theme.IsDark)
+                {
+                    <span>☀️ Светлая тема</span>
+                }
+                else
+                {
+                    <span>🌙 Тёмная тема</span>
+                }
+            </button>
+        </div>
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Theme.OnChange += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        Theme.OnChange -= StateHasChanged;
+    }
+}
